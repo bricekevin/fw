@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Install China Peak Sign</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Install China Peak Sign firmware from your browser.">
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #141419;
+      --surface-2: #1C1C23;
+      --line: #2A2A33;
+      --text: #F2F2F4;
+      --dim: #9A9AA4;
+      --accent: #E8A33D;
+      --accent-ink: #1F1204;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      padding-block: 48px 72px;
+      padding-inline: 20px;
+    }
+    .wrap { max-width: 660px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--dim); margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.15;
+      margin: 0 0 12px; letter-spacing: -.02em;
+    }
+    .lede { color: var(--dim); margin: 0 0 28px; font-size: 1.05rem; }
+
+    /* ---- install panel ---- */
+    .install {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin: 0 0 32px;
+      text-align: center;
+    }
+    /* Our own button, handed to esp-web-tools through its `activate` slot, so
+       the styling is ordinary CSS instead of shadow-DOM custom properties. */
+    .btn {
+      font: inherit; font-weight: 600; font-size: 1.02rem;
+      color: var(--accent-ink); background: var(--accent);
+      border: none; border-radius: 9999px;
+      padding: 14px 30px; cursor: pointer; max-width: 100%;
+      transition: filter .15s ease, transform .15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    /* Fallback only: the CORRECT variable names, in case the slot is ever not
+       honoured. --esp-tools-button-color is the BACKGROUND. */
+    esp-web-install-button {
+      --esp-tools-button-color: var(--accent);
+      --esp-tools-button-text-color: var(--accent-ink);
+    }
+    .meta { color: var(--dim); font-size: .9rem; margin: 14px 0 0; }
+    .meta b { color: var(--text); font-weight: 600; }
+    .slot-msg {
+      display: block; color: var(--text); font-size: .95rem;
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 14px 16px; text-align: left;
+    }
+
+    /* ---- steps ---- */
+    h2 { font-size: 1.05rem; margin: 0 0 14px; letter-spacing: -.01em; }
+    ol.steps { list-style: none; counter-reset: s; margin: 0 0 32px; padding: 0; }
+    ol.steps li {
+      counter-increment: s; position: relative;
+      padding: 0 0 0 40px; margin: 0 0 16px;
+    }
+    ol.steps li::before {
+      content: counter(s);
+      position: absolute; left: 0; top: 1px;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: var(--accent); font-size: .82rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    code {
+      background: var(--surface-2); border: 1px solid var(--line);
+      padding: 1px 6px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: .88em; overflow-wrap: anywhere;
+    }
+
+    /* ---- cards ---- */
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px 20px; margin: 0 0 16px;
+    }
+    .card h2 { margin-bottom: 10px; }
+    .card p { margin: 0; color: var(--dim); }
+    .card p b, .card p strong { color: var(--text); }
+
+    /* ---- legend ---- */
+    ul.legend { list-style: none; margin: 0; padding: 0;
+                display: grid; gap: 10px 20px;
+                grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    ul.legend li { display: flex; align-items: center; gap: 10px; color: var(--dim); }
+    ul.legend b { color: var(--text); font-weight: 600; }
+    .sw { width: 13px; height: 13px; border-radius: 50%; flex: none;
+          box-shadow: 0 0 8px currentColor; }
+    .sw.dark { background: transparent; box-shadow: none;
+               border: 1px solid #5C5C68; }
+
+    footer {
+      color: var(--dim); font-size: .88rem; margin-top: 40px;
+      border-top: 1px solid var(--line); padding-top: 18px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Firmware installer</p>
+  <h1>China Peak Sign</h1>
+  <p class="lede">Flash the China Peak LED trail-map sign in about a minute. No toolchain, no source clone. All 6 lifts light straight from China Peak's own public lift feed; the sign needs only Wi-Fi and power.</p>
+
+  <div class="install">
+    <p class="slot-msg"><b>Not ready yet.</b> This sign's firmware has not been
+      proven to update itself over Wi-Fi, so it is not offered here. The install
+      button appears on this page as soon as it is.</p>
+    <p class="meta">See every sign: <a href="../signs/">bricekevin.github.io/fw/signs/</a></p>
+  </div>
+
+  <h2>What happens</h2>
+  <ol class="steps">
+    <li>Plug the board into a <b>USB port on this computer</b>. Use a data cable &mdash; a charge-only cable powers the board but carries no data.</li>
+    <li>Press <b>Connect &amp; install</b> and pick the board from the list. It usually appears as <code>cu.usbserial-&hellip;</code> or <code>CH340</code>.</li>
+    <li>Choose <b>Install China Peak Sign</b>, confirm the erase prompt, and wait about a minute.</li>
+    <li>When the board reboots, join the open Wi-Fi network <code>SETUP CHINA PEAK</code> from your phone and enter your home Wi-Fi. That's it &mdash; the lifts light up within a minute.</li>
+  </ol>
+
+  <div class="card">
+    <h2>What the colours mean</h2>
+    <ul class="legend">
+      <li><span class="sw" style="background:#00FF00;color:#00FF00"></span><span><b>green</b> &mdash; open</span></li>
+      <li><span class="sw" style="background:#0000A0;color:#0000A0"></span><span><b>blue</b> &mdash; on hold or weather hold</span></li>
+      <li><span class="sw" style="background:#FF0000;color:#FF0000"></span><span><b>red</b> &mdash; closed</span></li>
+      <li><span class="sw" style="background:#FFFFFF;color:#FFFFFF"></span><span><b>white</b> &mdash; no data from the feed</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>The switch on the back</h2>
+    <p>It does nothing on this sign yet &mdash; China Peak publishes a single lift feed, so there is no season to pick.</p>
+  </div>
+
+  <div class="card">
+    <h2>The button on the back</h2>
+    <p>A quick tap steps through brightness. Press and hold and the strip fills up as a warning &mdash; keep holding and the sign forgets its Wi-Fi and reopens <code>SETUP CHINA PEAK</code> for setup.</p>
+  </div>
+
+  <div class="card">
+    <h2>After the first install</h2>
+    <p>It updates itself over Wi-Fi. Every six hours it checks for a newer build and installs it, rolling back on its own if one fails to start. You only need this page for a brand-new board or a recovery flash.</p>
+  </div>
+
+
+  <footer>
+    Firmware artifacts:
+    <a href="https://github.com/bricekevin/fw/releases">github.com/bricekevin/fw/releases</a>
+    (tags <code>china-peak-v*</code>).
+  </footer>
+
+</div>
+</body>
+</html>

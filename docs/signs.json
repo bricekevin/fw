@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "source": "skiLiftSign firmware/tools/gen_flasher.py",
+  "signs": [
+    {
+      "key": "alta",
+      "docs": "alta",
+      "label": "Alta Sign",
+      "chip": "ESP32",
+      "merged": "alta-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/alta/",
+      "manifest": "https://bricekevin.github.io/fw/alta/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "arapahoe-basin",
+      "docs": "arapahoe-basin",
+      "label": "Arapahoe Basin Sign",
+      "chip": "ESP32",
+      "merged": "arapahoe-basin-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/arapahoe-basin/",
+      "manifest": "https://bricekevin.github.io/fw/arapahoe-basin/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "bear-valley",
+      "docs": "bear-valley",
+      "label": "Bear Valley Sign",
+      "chip": "ESP32",
+      "merged": "bear-valley-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/bear-valley/",
+      "manifest": "https://bricekevin.github.io/fw/bear-valley/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "big-cottonwood",
+      "docs": "big-cottonwood",
+      "label": "Big Cottonwood Sign",
+      "chip": "ESP32",
+      "merged": "big-cottonwood-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/big-cottonwood/",
+      "manifest": "https://bricekevin.github.io/fw/big-cottonwood/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "brighton",
+      "docs": "brighton",
+      "label": "Brighton Sign",
+      "chip": "ESP32",
+      "merged": "brighton-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/brighton/",
+      "manifest": "https://bricekevin.github.io/fw/brighton/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "china-peak",
+      "docs": "china-peak",
+      "label": "China Peak Sign",
+      "chip": "ESP32",
+      "merged": "china-peak-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/china-peak/",
+      "manifest": "https://bricekevin.github.io/fw/china-peak/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "cottonwood-canyons",
+      "docs": "cottonwood-canyons",
+      "label": "Cottonwood Canyons Sign",
+      "chip": "ESP32",
+      "merged": "cottonwood-canyons-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/cottonwood-canyons/",
+      "manifest": "https://bricekevin.github.io/fw/cottonwood-canyons/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "ski",
+      "docs": "skisign-dr",
+      "label": "Dodge Ridge Sign",
+      "chip": "ESP32",
+      "merged": "skisign-dr-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/skisign-dr/",
+      "manifest": "https://bricekevin.github.io/fw/skisign-dr/manifest.json",
+      "ready": true,
+      "version": "2.3.0"
+    },
+    {
+      "key": "little-cottonwood",
+      "docs": "little-cottonwood",
+      "label": "Little Cottonwood Sign",
+      "chip": "ESP32",
+      "merged": "little-cottonwood-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/little-cottonwood/",
+      "manifest": "https://bricekevin.github.io/fw/little-cottonwood/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "mammoth",
+      "docs": "mammoth",
+      "label": "Mammoth Sign",
+      "chip": "ESP32",
+      "merged": "mammoth-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/mammoth/",
+      "manifest": "https://bricekevin.github.io/fw/mammoth/manifest.json",
+      "ready": true,
+      "version": "2.3.1"
+    },
+    {
+      "key": "mountain-high",
+      "docs": "mountain-high",
+      "label": "Mountain High Sign",
+      "chip": "ESP32",
+      "merged": "mountain-high-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/mountain-high/",
+      "manifest": "https://bricekevin.github.io/fw/mountain-high/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "coaster",
+      "docs": "coaster",
+      "label": "San Diego Coaster",
+      "chip": "ESP32",
+      "merged": "coaster-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/coaster/",
+      "manifest": "https://bricekevin.github.io/fw/coaster/manifest.json",
+      "ready": true,
+      "version": "2.2.2"
+    },
+    {
+      "key": "trolley",
+      "docs": "trolley",
+      "label": "San Diego Trolley",
+      "chip": "ESP32",
+      "merged": "trolley-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/trolley/",
+      "manifest": "https://bricekevin.github.io/fw/trolley/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "snowbird",
+      "docs": "snowbird",
+      "label": "Snowbird Sign",
+      "chip": "ESP32",
+      "merged": "snowbird-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/snowbird/",
+      "manifest": "https://bricekevin.github.io/fw/snowbird/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "solitude",
+      "docs": "solitude",
+      "label": "Solitude Sign",
+      "chip": "ESP32",
+      "merged": "solitude-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/solitude/",
+      "manifest": "https://bricekevin.github.io/fw/solitude/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "steamboat",
+      "docs": "steamboat",
+      "label": "Steamboat Sign",
+      "chip": "ESP32",
+      "merged": "steamboat-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/steamboat/",
+      "manifest": "https://bricekevin.github.io/fw/steamboat/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "sunday-river",
+      "docs": "sunday-river",
+      "label": "Sunday River Sign",
+      "chip": "ESP32",
+      "merged": "sunday-river-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/sunday-river/",
+      "manifest": "https://bricekevin.github.io/fw/sunday-river/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "sunday-river-xl",
+      "docs": "sunday-river-xl",
+      "label": "Sunday River XL Sign",
+      "chip": "ESP32",
+      "merged": "sunday-river-xl-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/sunday-river-xl/",
+      "manifest": "https://bricekevin.github.io/fw/sunday-river-xl/manifest.json",
+      "ready": false,
+      "version": null
+    },
+    {
+      "key": "winter-park",
+      "docs": "winter-park",
+      "label": "Winter Park Sign",
+      "chip": "ESP32",
+      "merged": "winter-park-latest-merged.bin",
+      "page": "https://bricekevin.github.io/fw/winter-park/",
+      "manifest": "https://bricekevin.github.io/fw/winter-park/manifest.json",
+      "ready": false,
+      "version": null
+    }
+  ]
+}
