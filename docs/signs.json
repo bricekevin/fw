@@ -153,8 +153,8 @@
       "merged": "snowbird-latest-merged.bin",
       "page": "https://bricekevin.github.io/fw/snowbird/",
       "manifest": "https://bricekevin.github.io/fw/snowbird/manifest.json",
-      "ready": false,
-      "version": null
+      "ready": true,
+      "version": "2.4.5"
     },
     {
       "key": "solitude",
