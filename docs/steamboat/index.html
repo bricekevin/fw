@@ -136,10 +136,18 @@
   <p class="lede">Flash the Steamboat LED trail-map sign in about a minute. No toolchain, no source clone. All 18 lifts light straight from Steamboat's own public lift feed; the sign needs only Wi-Fi and power.</p>
 
   <div class="install">
-    <p class="slot-msg"><b>Not ready yet.</b> This sign's firmware has not been
-      proven to update itself over Wi-Fi, so it is not offered here. The install
-      button appears on this page as soon as it is.</p>
-    <p class="meta">See every sign: <a href="../signs/">bricekevin.github.io/fw/signs/</a></p>
+    <esp-web-install-button manifest="manifest.json">
+      <button class="btn" slot="activate">Connect &amp; install</button>
+      <span class="slot-msg" slot="unsupported">
+        This browser can't talk to USB devices. Open this page in
+        <b>Chrome</b> or <b>Edge</b> on a desktop computer.
+      </span>
+      <span class="slot-msg" slot="not-allowed">
+        Installing needs a secure connection. Open this page over
+        <code>https://</code>.
+      </span>
+    </esp-web-install-button>
+    <p class="meta">Latest build <b id="ver">&hellip;</b> &middot; Chrome or Edge on desktop</p>
   </div>
 
   <h2>What happens</h2>
@@ -184,5 +192,21 @@
   </footer>
 
 </div>
+
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button?module"></script>
+<script>
+  // Show the version this page would install. Same-origin and purely
+  // informational: if it fails the line just says "latest".
+  fetch('manifest.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (m) {
+      var el = document.getElementById('ver');
+      if (el) el.textContent = (m && m.version) ? m.version : 'latest';
+    })
+    .catch(function () {
+      var el = document.getElementById('ver');
+      if (el) el.textContent = 'latest';
+    });
+</script>
 </body>
 </html>

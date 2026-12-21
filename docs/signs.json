@@ -175,8 +175,8 @@
       "merged": "steamboat-latest-merged.bin",
       "page": "https://bricekevin.github.io/fw/steamboat/",
       "manifest": "https://bricekevin.github.io/fw/steamboat/manifest.json",
-      "ready": false,
-      "version": null
+      "ready": true,
+      "version": "2.4.8"
     },
     {
       "key": "sunday-river",
