@@ -1,0 +1,8 @@
+{
+  "name": "codeMeter DailyTekk",
+  "version": "0.5.2",
+  "new_install_prompt_erase": true,
+  "builds": [
+    { "chipFamily": "ESP32", "parts": [ { "path": "merged-0.5.2.bin", "offset": 0 } ] }
+  ]
+}
