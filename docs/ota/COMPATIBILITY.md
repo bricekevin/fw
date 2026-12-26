@@ -1,5 +1,7 @@
 # Can every fielded device still reach the latest firmware?
 
+Signed-manifest generation added 2026-12-26 (see "The signed-manifest generation").
+
 Audited 2026-08-29 by reading the OTA source **at each release tag**, not by
 inferring from dates. Answer: **yes, every generation, with one dated caveat**
 (the ISRG cross-sign, at the bottom).
@@ -14,28 +16,71 @@ to the releases list the older units of the three products above still parse.
 Its rows are in the table below; its web flasher is
 `https://bricekevin.github.io/fw/sportsmeter/`.
 
-## The two mechanisms
+## The mechanisms
 
 | | Reads | Needs from us |
 |---|---|---|
 | **RELEASES-API** (older) | `api.github.com/repos/bricekevin/fw/releases?per_page=20` — compiled in, unredirectable | a **published**, tag-prefixed release whose asset is named **exactly `firmware.bin`**, in a response GitHub does not serve chunked |
 | **MANIFEST** (current) | `bricekevin.github.io/fw/ota/<product>.json` — ~140 B, always `Content-Length` | the manifest to resolve, and the URL it names to return 200 |
+| **SIGNED MANIFEST** (newest) | the same manifest, plus its `sha256` and `sig` fields | all of the above, **and** a valid Ed25519 `sig` over the version and `sha256`. An unsigned manifest is refused |
 
 ## Every released generation
 
 | product | versions | mechanism | reaches latest today? |
 |---|---|---|---|
 | codeMeter | `v0.0.2`–`v0.2.0` (legacy unprefixed), `codemeter-v0.2.2`–`v0.2.8`, `v0.3.0` | RELEASES-API, asset `firmware.bin` | **yes** — `codemeter-v0.3.2` is published with that exact asset name |
-| codeMeter | `codemeter-v0.3.1`, `v0.3.2` | MANIFEST | **yes** |
+| codeMeter | `codemeter-v0.3.1`–`v0.5.2` | MANIFEST | **yes** |
+| codeMeter | `codemeter-v0.5.4` and later (`v0.5.3` was held, never on the fleet manifest) | SIGNED MANIFEST | **yes** |
 | priceDisplay | `v1.0.3` and earlier | RELEASES-API | **yes** — `priceDisplay-v1.0.5` published, asset `firmware.bin` |
-| priceDisplay | `v1.0.4`, `v1.0.5` | MANIFEST | **yes** |
+| priceDisplay | `v1.0.4`–`v1.0.7` | MANIFEST | **yes** |
+| priceDisplay | `v1.0.8` and later | SIGNED MANIFEST | **not until the fleet manifest is signed**: on 2026-12-26 it still names unsigned `1.0.7`, see below |
 | socialMeter | `v0.1.0` | RELEASES-API, asset `firmware.bin` | **yes — but only since 2026-08-29.** Its releases only ever carried `socialmeter-firmware.bin`, so this generation's OTA **never worked**. `socialmeter-v0.1.3` now also carries `firmware.bin`. |
-| socialMeter | `v0.1.1`–`v0.1.3` | MANIFEST | **yes** |
-| sportsMeter | `sportsmeter-v0.1.0`, `v0.1.1` | MANIFEST (read at both tags: no releases-API code in either) | **yes** — `ota/sportsmeter.json` names the Pages payload `sportsmeter/firmware-0.1.1.bin`; both return 200 |
+| socialMeter | `v0.1.1`–`v0.2.10` | MANIFEST | **yes** |
+| socialMeter | `v0.2.12` and later (`v0.2.11` was held, never on the fleet manifest) | SIGNED MANIFEST | **yes** |
+| sportsMeter | `sportsmeter-v0.1.0`–`v0.1.5` | MANIFEST (no releases-API code in any) | **yes** |
+| sportsMeter | `sportsmeter-v0.1.7` and later (`v0.1.6` was held, never on the fleet manifest) | SIGNED MANIFEST | **yes** |
 
 codeMeter's legacy unprefixed tags (`v0.0.2`…`v0.2.0`) are matched by a
 "prefixed **or** bare `v…`" rule in that firmware, so they still select the
 current `codemeter-v0.3.2`.
+
+## The signed-manifest generation
+
+From the versions below on, a display **refuses an unsigned manifest**. It checks
+the signature as soon as it reads the manifest, before it compares versions, so an
+unsigned or wrongly signed one is `FAILED: bad signature`, never "up to date". It
+then hashes the image as it downloads and refuses a wrong one with
+`sha256 mismatch`, before the new slot can boot.
+
+| product | first version that refuses | first one on the fleet manifest | decision record |
+|---|---|---|---|
+| codeMeter | `0.5.3` | `0.5.4` (2026-12-24) | theClaw ADR 019 |
+| socialMeter | `0.2.11` | `0.2.12` (2026-12-19) | socialMeter ADR 011 |
+| sportsMeter | `0.1.6` | `0.1.7` (2026-12-24) | sportsMeter ADR 004 |
+| priceDisplay | `1.0.8` | none yet (`1.0.10` is held) | `OTA_NOTES.md` in its repo, theClaw ADR 019 |
+
+**The manifest carries `sha256` + `sig`**, next to `tag`, `version` and `url`:
+
+- `sha256`: 64 hex characters, the digest of the exact payload `url` serves.
+- `sig`: 128 hex characters, Ed25519 over
+  `<product>-ota-v1\n<version>\n<sha256>`, where `<product>` is `codemeter`,
+  `socialmeter`, `sportsmeter` or `pricedisplay`.
+
+What follows from that:
+
+1. **Never hand-edit `version`, `url` or `sha256`** in a signed manifest. Every
+   change, a rollback included, needs a new `sig`: see `RESCUE-RUNBOOK.md`.
+2. **Older units are unaffected.** They ignore the two extra fields and take the
+   first signed release on TLS trust alone; that release brings the check.
+3. **A unit trusts only its own product's key**, compiled in. If the key is lost,
+   units of this generation can only be updated over USB or the web flasher.
+4. **priceDisplay, until `1.0.10` ships:** the published release is `1.0.9`, so a
+   RELEASES-API unit that rescues itself lands on `1.0.9` and then shows
+   `bad signature` against the unsigned `1.0.7` manifest. It keeps working, and it
+   updates by itself once the fleet manifest is signed.
+5. **Universal manifests follow the app they name.** `codemeter-universal.json` is
+   signed. Those of the other three name versions from before the check; the
+   release that moves one past the versions above must sign it as well.
 
 ## Why RELEASES-API devices work
 
@@ -180,7 +225,8 @@ manifests or releases above.
 - `ota/catalog.json`: `{"v":1,"apps":[{"id","name","desc","icon","color","manifest"}]}`; `icon` is gauge, chart, heart or ball (else the first letter), `color` is `#RRGGBB`.
   `manifest` points at the app's **universal** manifest. List an app only once
   that manifest exists and its payload returns 200.
-- `ota/<product>-universal.json`: same shape as a product manifest. Its payload
+- `ota/<product>-universal.json`: same shape as a product manifest, `sha256` and
+  `sig` included once the app is on the signed generation. Its payload
   is `docs/<product>/universal-firmware-<version>.bin`, built with a 16 MB
   app header. An app installed by the picker polls this manifest, never the
   per-product one: its own OTA writes app1 at 0x690000, past 4 MB.

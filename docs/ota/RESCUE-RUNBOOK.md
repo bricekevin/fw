@@ -131,6 +131,44 @@ manifest** and is now permanently immune. It matched only because of the
 `firmware.bin` asset added that day — before it, `strcmp` failed and the device
 reported "up to date" forever.
 
+## Changing a manifest by hand: it must carry `sha256` + `sig`
+
+Current units refuse a manifest without a valid signature (`FAILED: bad signature`;
+which versions: `COMPATIBILITY.md`, "The signed-manifest generation"). So any rescue
+step that touches `docs/ota/<product>.json`, such as pointing it back at an older
+payload, has to sign it again:
+
+1. In the product's repo, on the Mac that holds its key
+   (`~/.config/<product>/ota_ed25519.pem`), sign the exact payload Pages serves:
+
+   ```bash
+   ./sign_ota.sh <version> <path to that firmware-<version>.bin>
+   ```
+
+   It prints `<sha256> <sig>`. It needs OpenSSL 3; on macOS set
+   `OPENSSL=/opt/homebrew/bin/openssl` if the one on `PATH` is LibreSSL.
+2. Put both in the manifest, with the matching `version`, `tag` and `url`.
+3. After the push, check that all five fields are live and the payload matches:
+
+   ```bash
+   J=$(curl -s -H 'Cache-Control: no-cache' "https://bricekevin.github.io/fw/ota/<product>.json")
+   printf '%s\n' "$J" | python3 -c "
+   import hashlib,json,sys,urllib.request
+   m=json.load(sys.stdin)
+   got=hashlib.sha256(urllib.request.urlopen(m['url']).read()).hexdigest()
+   print(m['version'], 'sig', len(m.get('sig','')), 'sha256', 'OK' if got==m.get('sha256') else 'WRONG')"
+   ```
+
+   Expect `sig 128 sha256 OK`. That does not prove the signature itself: a bench
+   unit reading the manifest does.
+
+A display never installs a lower version, so a rollback only stops units that have
+not updated yet. To repair units already on a bad version, ship a higher one.
+
+The releases-list rescue of pre-manifest units is unchanged: those units do not
+check signatures, and they start checking once they reach a signed-generation
+release.
+
 ## The asset-name trap
 
 `gh release upload <file>#<name>` sets a **display label, not a filename.** The
