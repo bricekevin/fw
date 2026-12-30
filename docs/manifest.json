@@ -1,6 +1,6 @@
 {
   "name": "codeMeter",
-  "version": "0.5.4",
+  "version": "0.5.7",
   "new_install_prompt_erase": true,
   "builds": [
     {
