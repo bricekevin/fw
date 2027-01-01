@@ -142,8 +142,8 @@
       "merged": "trolley-latest-merged.bin",
       "page": "https://bricekevin.github.io/fw/trolley/",
       "manifest": "https://bricekevin.github.io/fw/trolley/manifest.json",
-      "ready": false,
-      "version": null
+      "ready": true,
+      "version": "2.4.11"
     },
     {
       "key": "snowbird",
